@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Deep technical navy base with teal/cyan accent */
+
+  --background: oklch(0.16 0.024 250);
+  --foreground: oklch(0.96 0.006 250);
+
+  --surface: oklch(0.2 0.026 252);
+  --surface-elevated: oklch(0.24 0.028 252);
+
+  --card: oklch(0.2 0.026 252);
+  --card-foreground: oklch(0.96 0.006 250);
+
+  --popover: oklch(0.19 0.026 252);
+  --popover-foreground: oklch(0.96 0.006 250);
+
+  --primary: oklch(0.78 0.14 190);
+  --primary-foreground: oklch(0.17 0.03 240);
+
+  --secondary: oklch(0.26 0.03 252);
+  --secondary-foreground: oklch(0.94 0.008 250);
+
+  --muted: oklch(0.24 0.026 252);
+  --muted-foreground: oklch(0.72 0.021 250);
+
+  --accent: oklch(0.72 0.13 230);
+  --accent-foreground: oklch(0.17 0.03 240);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.97 0.01 250);
+
+  --border: oklch(0.32 0.026 252);
+  --input: oklch(0.3 0.026 252);
+  --ring: oklch(0.78 0.14 190);
+
+  /* Gradients */
+
+  --gradient-hero:
+    radial-gradient(
+      120% 80% at 80% 0%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 70% at 0% 20%,
+      color-mix(in oklab, var(--accent) 14%, transparent),
+      transparent 65%
+    );
+
+  --gradient-text: linear-gradient(
+    100deg,
+    var(--foreground),
+    var(--primary)
+  );
+
+  --gradient-line: linear-gradient(
+    90deg,
+    transparent,
+    var(--primary),
+    transparent
+  );
+
+  /* Shadows */
+
+  --shadow-glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent),
+    0 18px 60px -28px color-mix(in oklab, var(--primary) 45%, transparent);
+
+  --shadow-card:
+    0 1px 0 0 color-mix(in oklab, white 6%, transparent) inset,
+    0 24px 60px -34px oklch(0 0 0 / 0.8);
+}
+
+/* Base styles */
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Custom utilities */
+
+@utility surface-panel {
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+}
+
+@utility glow-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility hero-glow {
+  background-image: var(--gradient-hero);
+}
+
+@utility divider-line {
+  background: var(--gradient-line);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
