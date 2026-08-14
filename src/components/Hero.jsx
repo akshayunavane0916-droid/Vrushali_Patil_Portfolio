@@ -54,7 +54,7 @@ export default function Hero() {
 
       <div
         className="
-          relative z-10 mx-auto -mt-16 grid max-w-6xl
+          relative z-10 mx-auto -mt-6 grid max-w-6xl
           items-center
           gap-12
           px-4
