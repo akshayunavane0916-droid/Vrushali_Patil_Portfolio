@@ -26,7 +26,7 @@ const highlights = [
   {
     icon: GraduationCap,
     title: "Strong Foundation",
-    text: "Bachelor of Computer Science graduate, currently pursuing a Master of Science.",
+    text: "Bachelor of Computer Science graduate, currently pursuing a Master of Computer Application.",
   },
   {
     icon: Sparkles,
