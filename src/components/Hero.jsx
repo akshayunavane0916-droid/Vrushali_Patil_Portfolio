@@ -110,7 +110,7 @@ export default function Hero() {
             <span className="text-foreground">Computer Vision</span>,{" "}
             <span className="text-foreground">NLP</span> and{" "}
             <span className="text-foreground">Data Analysis</span>. Currently
-            looking for an entry-level AI/ML engineering role where I can keep
+            looking for an entry-level AI/ML engineer role where I can keep
             building and learning.
           </motion.p>
 
